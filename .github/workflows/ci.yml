@@ -82,7 +82,9 @@ jobs:
 
       - name: Deploy with Ansible
         working-directory: ansible
-        run: ansible-playbook site.yml -e "app_tag=$GITHUB_SHA"
+        run: |
+          "$HOME/ansible-venv/bin/ansible-playbook" --version
+          "$HOME/ansible-venv/bin/ansible-playbook" site.yml -e "app_tag=$GITHUB_SHA"
 
       - name: Check through Nginx
         run: curl -fsS --connect-timeout 5 --max-time 30 "http://$VM_HOST/health"
