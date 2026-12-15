@@ -75,9 +75,10 @@ jobs:
 
     steps:
       - name: Checkout
-        uses: actions/checkout@v7
-        with:
-          persist-credentials: false
+        run: |
+          git init
+          git fetch --depth=1 "https://github.com/${GITHUB_REPOSITORY}.git" "$GITHUB_SHA"
+          git checkout --detach --force "$GITHUB_SHA"
 
       - name: Deploy with Ansible
         working-directory: ansible
