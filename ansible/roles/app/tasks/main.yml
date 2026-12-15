@@ -4,6 +4,11 @@
     name: "{{ app_image }}"
     tag: "{{ app_tag }}"
     source: pull
+    timeout: 300
+  register: pull_result
+  until: pull_result is succeeded
+  retries: 3
+  delay: 10
 
 - name: Run application container
   community.docker.docker_container:
@@ -11,6 +16,8 @@
     image: "{{ app_image }}:{{ app_tag }}"
     state: started
     restart_policy: unless-stopped
+    timeout: 300
+    image_name_mismatch: recreate
     published_ports:
       - "127.0.0.1:{{ app_port }}:{{ container_port }}"
 
@@ -18,8 +25,9 @@
   ansible.builtin.uri:
     url: "http://127.0.0.1:{{ app_port }}/health"
     status_code: 200
+    timeout: 30
   register: health_result
   until: health_result.status == 200
   retries: 10
-  delay: 2
+  delay: 5
   changed_when: false
