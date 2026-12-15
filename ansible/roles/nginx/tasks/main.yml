@@ -1,0 +1,29 @@
+---
+- name: Install Nginx
+  ansible.builtin.apt:
+    name: nginx
+    state: present
+
+- name: Ensure Nginx is running
+  ansible.builtin.service:
+    name: nginx
+    state: started
+    enabled: true
+
+- name: Configure Nginx
+  ansible.builtin.template:
+    src: devops-ci-app.conf.j2
+    dest: /etc/nginx/sites-available/devops-ci-app
+    mode: "0644"
+  notify: Reload nginx
+
+- name: Enable application site
+  ansible.builtin.file:
+    src: /etc/nginx/sites-available/devops-ci-app
+    dest: /etc/nginx/sites-enabled/devops-ci-app
+    state: link
+  notify: Reload nginx
+
+- name: Validate Nginx
+  ansible.builtin.command: nginx -t
+  changed_when: false

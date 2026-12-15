@@ -1,0 +1,25 @@
+---
+- name: Pull application image
+  community.docker.docker_image:
+    name: "{{ app_image }}"
+    tag: "{{ app_tag }}"
+    source: pull
+
+- name: Run application container
+  community.docker.docker_container:
+    name: "{{ app_name }}"
+    image: "{{ app_image }}:{{ app_tag }}"
+    state: started
+    restart_policy: unless-stopped
+    published_ports:
+      - "127.0.0.1:{{ app_port }}:{{ container_port }}"
+
+- name: Check application health
+  ansible.builtin.uri:
+    url: "http://127.0.0.1:{{ app_port }}/health"
+    status_code: 200
+  register: health_result
+  until: health_result.status == 200
+  retries: 10
+  delay: 2
+  changed_when: false

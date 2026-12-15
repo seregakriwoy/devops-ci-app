@@ -1,0 +1,7 @@
+---
+app_name: devops-ci-app
+app_image: ghcr.io/seregakriwoy/devops-ci-app
+app_tag: "5443fa65ffab5d1a95936d9137108c74c53c743f"
+app_port: 18080
+container_port: 8000
+nginx_port: 80

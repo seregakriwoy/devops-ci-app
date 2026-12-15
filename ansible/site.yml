@@ -1,0 +1,10 @@
+---
+- name: Configure DevOps VM
+  hosts: devops
+  become: true
+
+  roles:
+    - ssh
+    - docker
+    - app
+    - nginx
