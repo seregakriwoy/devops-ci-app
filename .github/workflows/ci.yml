@@ -87,4 +87,4 @@ jobs:
           "$HOME/ansible-venv/bin/ansible-playbook" site.yml -e "app_tag=$GITHUB_SHA"
 
       - name: Check through Nginx
-        run: curl -fsS --connect-timeout 30 --max-time 120 "http://$VM_HOST/health"
+        run: curl -fsS --connect-timeout 5 --max-time 30 "http://$VM_HOST/health"
